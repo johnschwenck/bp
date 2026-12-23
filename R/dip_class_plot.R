@@ -165,8 +165,8 @@ dip_class_plot <- function(data, subj = NULL, dip_thresh = 0.1, extreme_thresh =
     ggplot2::annotate("rect", xmin = (extreme_thresh * 100), xmax = x_max, ymin = (extreme_thresh * 100), ymax = y_max, fill = 'gray70') +
 
     # Add dashed line for Normal Dipping %
-    ggplot2::geom_segment(ggplot2::aes(x = extreme_thresh * 100, y = y_min, xend = extreme_thresh * 100, yend = extreme_thresh * 100), linetype = 'dashed') +
-    ggplot2::geom_segment(ggplot2::aes(x = x_min, y = extreme_thresh * 100, xend = extreme_thresh * 100, yend = extreme_thresh * 100), linetype = 'dashed') +
+    ggplot2::annotate("segment", x = extreme_thresh * 100, y = y_min, xend = extreme_thresh * 100, yend = extreme_thresh * 100, linetype = 'dashed') +
+    ggplot2::annotate("segment", x = x_min, y = extreme_thresh * 100, xend = extreme_thresh * 100, yend = extreme_thresh * 100, linetype = 'dashed') +
 
     # Add Non-Dipping box
     ggplot2::annotate("rect", xmin = x_min, xmax = dip_thresh * 100, ymin = y_min, ymax = dip_thresh * 100, fill = 'gray50') +
@@ -178,11 +178,11 @@ dip_class_plot <- function(data, subj = NULL, dip_thresh = 0.1, extreme_thresh =
         ### Add data values
 
     # If VISIT column present
-        {if ( "VISIT" %in% toupper(colnames(data)) ) ggplot2::geom_point(size = 3, ggplot2::aes(col = ID, shape = as.factor(out$VISIT), stroke = 1.25)) } +
-        {if ( "VISIT" %in% toupper(colnames(data)) ) ggplot2::labs(shape = "VISIT")} +
+        {if ( "VISIT" %in% colnames(out) ) ggplot2::geom_point(size = 3, stroke = 1.25, ggplot2::aes(col = ID, shape = as.factor(VISIT))) } +
+        {if ( "VISIT" %in% colnames(out) ) ggplot2::labs(shape = "VISIT")} +
 
     # If VISIT column not present
-        {if (!"VISIT" %in% toupper(colnames(data)) ) ggplot2::geom_point(size = 3, ggplot2::aes(col = ID, stroke = 1.25)) } +
+        {if (!"VISIT" %in% colnames(out) ) ggplot2::geom_point(size = 3, stroke = 1.25, ggplot2::aes(col = ID)) } +
 
 
     # Add plot title
@@ -193,16 +193,16 @@ dip_class_plot <- function(data, subj = NULL, dip_thresh = 0.1, extreme_thresh =
     ggplot2::ylab('DBP Nocturnal Decline (%)') +
 
     # Add label for Inverted Dippers
-    ggplot2::geom_text(ggplot2::aes(x = x_min * 0.9 + 1, y = 0, label = 'INV'), color = 'white', hjust = hjust, vjust = vjust, size = 3) +
+    ggplot2::annotate("text", x = x_min * 0.9 + 1, y = 0, label = 'INV', color = 'white', hjust = hjust, vjust = vjust, size = 3) +
 
     # Add label for Non-Dippers
-    ggplot2::geom_text(ggplot2::aes(x = x_min * 0.9 + 1, y = dip_thresh * 100, label = 'ND'), color = 'white', hjust = hjust, vjust = vjust, size = 3) +
+    ggplot2::annotate("text", x = x_min * 0.9 + 1, y = dip_thresh * 100, label = 'ND', color = 'white', hjust = hjust, vjust = vjust, size = 3) +
 
     # Add label for Extreme Dippers
-    ggplot2::geom_text(ggplot2::aes(x = x_max * 0.9 + 1, y = y_max, label = 'ED'), color = 'white', hjust = hjust, vjust = vjust, size = 3) +
+    ggplot2::annotate("text", x = x_max * 0.9 + 1, y = y_max, label = 'ED', color = 'white', hjust = hjust, vjust = vjust, size = 3) +
 
     # Add label for (Normal) Dippers
-    ggplot2::geom_text(ggplot2::aes(x = x_min * 0.9 + 1, y = y_max, label = 'DIP'), color = 'black', hjust = hjust, vjust = vjust, size = 3) +
+    ggplot2::annotate("text", x = x_min * 0.9 + 1, y = y_max, label = 'DIP', color = 'black', hjust = hjust, vjust = vjust, size = 3) +
 
     # Scale X & Y axes to include dips only
     ggplot2::scale_x_continuous(breaks = c(as.integer(x_min), 0, as.integer(dip_thresh * 100), as.integer(extreme_thresh * 100), as.integer(x_max) )) +
